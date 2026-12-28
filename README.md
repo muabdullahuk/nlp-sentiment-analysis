@@ -27,4 +27,4 @@ python study.py /path/to/scenario2_taskA_raw_text.csv
 
 ## Provenance and scope
 
-Reanalysis of the labelled IMDb sample used in database coursework. AI-assisted evaluation code. Original reviews, MongoDB connection details and notebook outputs are excluded.
+Reanalysis of the labelled IMDb sample used in database coursework. Original reviews, MongoDB connection details and notebook outputs are excluded.
