@@ -10,7 +10,10 @@ from sklearn.pipeline import make_pipeline
 
 
 def evaluate(df):
-    text, y = df.text_raw, df.label_source.astype(int)
+    labels = pd.to_numeric(df.label_source, errors="coerce")
+    if not labels.isin([0, 1]).all():
+        raise ValueError("Labels must be exactly zero or one")
+    text, y = df.text_raw, labels.astype(int)
     if text.str.lower().str.strip().duplicated().any():
         raise ValueError('Group duplicate reviews before splitting')
     if set(y) != {0,1} or y.value_counts().min() < 5:
