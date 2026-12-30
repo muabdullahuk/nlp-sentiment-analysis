@@ -11,6 +11,10 @@ Can weighting terms reduce false positives when only 60 labelled reviews are ava
 
 TF-IDF halved false positives while missing one additional positive example. Each example contributes one out-of-fold prediction. A single five-fold split of 30 reviews per class is too small to claim a general advantage.
 
+## Which mistakes changed?
+
+Of the 30 negative reviews, the count model classified 16 correctly and TF-IDF classified 23 correctly. Of the 30 positive reviews, the corresponding counts were 19 and 18. If the cost of missing a positive exceeds seven times the cost of a false positive, the count model would incur less total cost on these predictions. That threshold is specific to this sample.
+
 ## Protocol
 
 Use identical stratified folds (seed 42) and logistic regression for both representations. Fit vocabulary, unigram/bigram cutoffs and weights only within the training fold. Reject exact duplicates after case and outer whitespace normalisation. Inspect [confusion matrices](results.json) in label order 0, 1.
